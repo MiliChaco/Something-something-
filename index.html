@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Special Message</title>
+<style>
+    body{
+        margin:0;
+        font-family: 'Segoe UI', sans-serif;
+        background: linear-gradient(135deg,#ffdee9,#b5fffc);
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        height:100vh;
+        overflow:hidden;
+    }
+    .box{
+        background:white;
+        padding:30px;
+        border-radius:20px;
+        box-shadow:0 20px 40px rgba(0,0,0,0.2);
+        text-align:center;
+        width:90%;
+        max-width:400px;
+        animation: fade 1s;
+    }
+    button{
+        padding:10px 25px;
+        border:none;
+        border-radius:25px;
+        background:#ff5e8e;
+        color:white;
+        font-size:16px;
+        cursor:pointer;
+        margin:10px;
+    }
+    button:hover{background:#ff2f70;}
+    .gift{
+        font-size:80px;
+        cursor:pointer;
+        animation: bounce 1s infinite;
+    }
+    .arrow{
+        font-size:50px;
+        cursor:pointer;
+        animation: bounce 1s infinite;
+    }
+    @keyframes fade{
+        from{opacity:0;transform:scale(0.9)}
+        to{opacity:1;transform:scale(1)}
+    }
+    @keyframes bounce{
+        0%,100%{transform:translateY(0)}
+        50%{transform:translateY(-10px)}
+    }
+</style>
+</head>
+
+<body>
+<div class="box" id="screen"></div>
+
+<script>
+let screen = document.getElementById("screen");
+
+function step1(){
+    screen.innerHTML = `
+    <h2>🌸 Assalam o Alaikum 🌸</h2>
+    <p>Kia aap isay open karna chahtay ho?</p>
+    <button onclick="step2()">Yes</button>
+    <button>No</button>`;
+}
+
+function step2(){
+    screen.innerHTML = `
+    <h3>🎁 Gift Locked 🎁</h3>
+    <p>Kia hum ab aagay chalain?</p>
+    <button onclick="step3()">Yes</button>
+    <button>No</button>`;
+}
+
+function step3(){
+    screen.innerHTML = `
+    <p>Gift open karne ke liye click karo 👇</p>
+    <div class="gift" onclick="step4()">🎁</div>`;
+}
+
+function step4(){
+    screen.innerHTML = `
+    <p>Aap ke liye ek message hai 💌</p>
+    <p>Is arrow ko click karo ⬇️</p>
+    <div class="arrow" onclick="final()">⬇️</div>`;
+}
+
+function final(){
+    screen.innerHTML = `
+    <h1>💖 Thank You So Much 💖</h1>
+    <h2>Amna 🌸</h2>
+    <p>You are truly special ✨</p>`;
+}
+
+step1();
+</script>
+</body>
+</html>
